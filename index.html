@@ -1352,6 +1352,10 @@ function savePdf() {
   a.click();
   a.remove();
   toast(UI[lang].pdfSaved);
+  // Private visit counter: record the download as an event.
+  if (window.goatcounter && typeof window.goatcounter.count === "function") {
+    window.goatcounter.count({ path: `descarga-pdf-${lang}`, title: `Descarga del CV en PDF (${lang.toUpperCase()})`, event: true });
+  }
 }
 document.addEventListener("click", (e) => { if (e.target.closest("[data-pdf]")) savePdf(); });
 
@@ -1381,5 +1385,6 @@ window.addEventListener("hashchange", () => { const h = langFromHash(); if (h &&
 applyLang(initialLang(), false);
 })();
 </script>
+<script data-goatcounter="https://vctr1313.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
